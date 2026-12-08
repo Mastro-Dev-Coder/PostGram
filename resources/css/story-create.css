@@ -1,0 +1,319 @@
+﻿.story-text-anim {
+    animation-duration: var(--anim-duration, 500ms);
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-fadeIn { animation-name: storyFadeIn; }
+.anim-slideUp { animation-name: storySlideUp; }
+.anim-scaleIn { animation-name: storyScaleIn; }
+.anim-bounce { animation-name: storyBounce; }
+.anim-typewriter {
+    overflow: hidden;
+    white-space: nowrap;
+    animation-name: storyTypewriter;
+    animation-timing-function: steps(30);
+}
+
+@keyframes storyFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes storySlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes storyScaleIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes storyBounce {
+    0% { opacity: 0; transform: scale(0.3); }
+    50% { transform: scale(1.08); }
+    70% { transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes storyTypewriter {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes modalSlideUp {
+    from { transform: translateY(100%) scale(0.96); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalFadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes floatPulse {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes selWave {
+    0%, 100% { transform: scaleY(0.45); }
+    50% { transform: scaleY(1); }
+}
+
+[data-editor-modal] {
+    animation: modalFadeIn 0.2s ease-out;
+}
+
+[data-editor-modal] > div {
+    animation: modalSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-story-element] {
+    touch-action: none;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+[data-story-element].dragging {
+    transition: none;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 2px rgba(249,115,22,0.6);
+    border-radius: 12px;
+}
+
+#elementsLayer {
+    will-change: contents;
+    contain: layout style;
+}
+
+#musicSticker {
+    transition: box-shadow 0.15s ease;
+    will-change: transform, left, top;
+    contain: layout;
+}
+
+/* ── Instagram-style Waveform Scrubber ─────────────────────── */
+#waveformScrubber {
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: none;
+}
+#waveformScrubber.scrubbing #waveformPlayhead {
+    transition: none;
+    box-shadow: 0 0 12px rgba(249,115,22,0.7);
+}
+#waveformScrubber.scrubbing #waveformScrubHandle {
+    opacity: 1 !important;
+    transform: translate(-50%, -50%) scale(1.2);
+}
+#waveformScrubber:hover #waveformScrubHandle {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1);
+}
+#waveformCanvas {
+    display: block;
+}
+#playbackOverlay {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+    border-radius: inherit;
+}
+
+.mode-tab {
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mode-tab.active {
+    transform: scale(1.02);
+}
+
+#createAaTool {
+    animation: floatPulse 3s ease-in-out infinite;
+    will-change: transform;
+    contain: layout;
+}
+
+#trashDock {
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, background;
+}
+
+.glass-panel {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.25);
+}
+
+.dark .glass-panel {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.15);
+}
+
+.drag-handle {
+    cursor: grab;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+#previewStage {
+    transition: box-shadow 0.3s ease;
+}
+
+.collage-slot-btn {
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.collage-slot-btn:hover {
+    transform: scale(1.03);
+    border-color: rgb(251 146 60);
+}
+
+/* Filter strip horizontal scroll */
+#filterStrip {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+#filterStrip::-webkit-scrollbar {
+    display: none;
+}
+.filter-thumb {
+    scroll-snap-align: start;
+}
+
+/* Smooth scrollbar for elements list */
+#elementsList::-webkit-scrollbar {
+    width: 4px;
+}
+#elementsList::-webkit-scrollbar-track {
+    background: transparent;
+}
+#elementsList::-webkit-scrollbar-thumb {
+    background: rgba(156,163,175,0.4);
+    border-radius: 4px;
+}
+
+/* Color picker grid animation */
+#colorBgPanel .grid button {
+    transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#colorBgPanel .grid button:hover {
+    transform: scale(1.12);
+    z-index: 1;
+}
+
+#colorBgPanel .grid button:active {
+    transform: scale(0.95);
+}
+
+/* Floating toolbar on canvas elements */
+[data-story-element] {
+    transition: box-shadow 0.15s ease;
+}
+[data-story-element][data-selected="true"] {
+    box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.7), 0 0 12px rgba(34, 211, 238, 0.3);
+}
+
+.floating-tb {
+    pointer-events: none;
+    z-index: 50;
+}
+[data-selected="true"] > .floating-tb {
+    pointer-events: auto;
+    opacity: 1;
+}
+
+/* Alignment guides */
+#alignmentGuides:not(.hidden) {
+    display: block;
+}
+#alignmentGuides .guide-horizontal,
+#alignmentGuides .guide-vertical {
+    will-change: top, left;
+}
+
+/* Filter strip scroll */
+#filterStrip::-webkit-scrollbar {
+    height: 3px;
+}
+#filterStrip::-webkit-scrollbar-track {
+    background: transparent;
+}
+#filterStrip::-webkit-scrollbar-thumb {
+    background: rgba(156,163,175,0.3);
+    border-radius: 4px;
+}
+
+/* Template system styles */
+#templateCategoryTabs {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+#templateCategoryTabs::-webkit-scrollbar {
+    display: none;
+}
+
+.tpl-cat-tab {
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    flex-shrink: 0;
+}
+
+.tpl-card {
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    position: relative;
+}
+
+.tpl-card:active {
+    transform: scale(0.96);
+}
+
+.tpl-card i {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#templateGrid {
+    scrollbar-width: thin;
+}
+
+#templateGrid::-webkit-scrollbar {
+    width: 4px;
+}
+
+#templateGrid::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#templateGrid::-webkit-scrollbar-thumb {
+    background: rgba(99,102,241,0.3);
+    border-radius: 4px;
+}
+
+/* Template card hover effect */
+.tpl-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 0.75rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(168,85,247,0.1));
+    pointer-events: none;
+}
+
+.tpl-card:hover::after {
+    opacity: 1;
+}
